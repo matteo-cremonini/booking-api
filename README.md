@@ -1,7 +1,7 @@
 # booking-api
 
 > 📌 **Portfolio project** — built as a demonstration for recruiters and technical reviewers.
-> Live demo available, see [Web Interface — Live Demo](#web-interface--live-demo) below.
+> The hosted demo is currently paused — the project runs locally in a few minutes, see [Web Interface — Demo](#web-interface--demo) below.
 
 Multi-tenant booking platform built with Django REST Framework and an htmx web frontend.
 Providers create services and time slots. Clients browse and book appointments.
@@ -9,11 +9,12 @@ Both a full REST API and a server-rendered web interface run on the same Django 
 
 ---
 
-## Web Interface — Live Demo
+## Web Interface — Demo
 
-**[booking-api-production-51cd.up.railway.app](https://booking-api-production-51cd.up.railway.app)**
-
-> ⚠️ The demo database may be reset periodically.
+> ⏸️ The hosted demo on Railway is currently paused (hosting turned off).
+> Run the project locally with Docker (see [Local Setup](#local-setup)), then load the demo data
+> with [`seed_demo`](#seed-demo-data) — it creates the same accounts listed below.
+> With Docker the app is at `http://localhost`; with `runserver` at `http://127.0.0.1:8000`.
 
 | Role       | Username        | Password       |
 |------------|-----------------|----------------|
@@ -24,14 +25,14 @@ Both a full REST API and a server-rendered web interface run on the same Django 
 - **testclient** — browse services, book slots, view and cancel own bookings
 - **testprovider** / **testprovider2** — view incoming bookings, confirm or cancel them
 
-The database is pre-seeded with 3 services and bookable slots over the next 2 days.
+`seed_demo` creates 3 services and bookable slots over the next 2 days.
 The two providers demonstrate multi-tenant isolation — each sees only their own services and bookings.
 
 > ⚠️ Service and Slot creation is only available via API in this version.
 
 ### Browsable API
 
-Log in at [/api/auth/login/](https://booking-api-production-51cd.up.railway.app/api/auth/login/)
+Log in at `/api/auth/login/` on your local server (e.g. `http://localhost/api/auth/login/`)
 with the demo credentials above, then navigate to any endpoint below.
 
 **Auth**
@@ -84,7 +85,7 @@ Use JWT — send `POST /api/auth/login/` to get tokens, then authorize all reque
 
 | Variable | Value |
 |----------|-------|
-| `base_url` | `https://booking-api-production-51cd.up.railway.app` |
+| `base_url` | `http://localhost` *(Docker)* or `http://127.0.0.1:8000` *(runserver)* |
 | `access_token` | *(fill after login)* |
 | `refresh_token` | *(fill after login)* |
 
@@ -111,7 +112,7 @@ All requests use `Bearer {{access_token}}` via the collection Authorization tab.
 
 **Infrastructure**
 - Docker + Nginx (local development)
-- Deployed on Railway
+- Deployed on Railway (hosted demo currently paused)
 
 ---
 
@@ -206,14 +207,14 @@ docker compose exec web python manage.py test
 ## Seed Demo Data
 
 Populates the database with the demo accounts and data shown in
-[Web Interface — Live Demo](#web-interface--live-demo). Idempotent — safe to re-run.
+[Web Interface — Demo](#web-interface--demo). Idempotent — safe to re-run.
 
 **Local (Docker)**
 ```bash
 docker compose exec web python manage.py seed_demo
 ```
 
-**Railway (production)**
+**Railway (when deployed)**
 
 `railway run` can't reach the internal database host, so load the public URL inside a shell:
 ```bash
